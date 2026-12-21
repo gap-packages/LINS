@@ -177,13 +177,6 @@ end);
 
 
 #############################################################################
-## maximal generators of a p-quotient.
-#############################################################################
-
-BindGlobal("LINS_MaxPGenerators", 1000);
-
-
-#############################################################################
 ##  LINS_FindPModules
 #############################################################################
 ##  Input:
@@ -271,8 +264,10 @@ InstallGlobalFunction(LINS_FindPModules, function(gr, rH, p, opts)
     Iso := IsomorphismFpGroup(H);
     IH := Image(Iso);
 
-    # Create the Isomorphism to the group structure of the `p`-Module `M`
-    P := PQuotient(IH, p, 1, LINS_MaxPGenerators);
+    # Create the Isomorphism to the group structure of the `p`-Module `M`.
+    # PQuotient errors if `M` has order above p ^ logord (its 4th argument);
+    # the rank of `M` is at most the number of generators of `IH`.
+    P := PQuotient(IH, p, 1, Maximum(1, Length(GeneratorsOfGroup(IH))));
     Mu := EpimorphismQuotientSystem(P);
     M := Image(Mu);
     GenM := GeneratorsOfGroup(M);
