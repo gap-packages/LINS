@@ -31,7 +31,7 @@ License := "GPL-2.0-or-later",
 Persons := [
   rec(
     IsAuthor := true,
-    IsMaintainer := true,
+    IsMaintainer := false,
     FirstNames := "Friedrich",
     LastName := "Rober",
     #WWWHome := TODO,
@@ -39,6 +39,13 @@ Persons := [
     #PostalAddress := TODO,
     #Place := TODO,
     #Institution := TODO,
+  ),
+  rec(
+    LastName := "GAP Team",
+    FirstNames := "The",
+    IsAuthor := false,
+    IsMaintainer := true,
+    Email := "support@gap-system.org",
   ),
 ],
 
