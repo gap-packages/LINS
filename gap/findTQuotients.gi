@@ -15,7 +15,7 @@
 
 BindGlobal("Terminate", MakeImmutable("Terminate"));
 
-# Terminate, if we found sufficient enough groups
+# Terminate if we found sufficiently many groups
 # true, if K is a new group
 # false, if K was already found beforehand
 BindGlobal("LINS_AddGroup_Caller",
@@ -97,7 +97,7 @@ end);
 ##
 ##  The list `targets` is sorted by information $1$.
 ##
-##  Note, that a group $K$ found by this function
+##  Note that a group $K$ found by this function
 ##  must necessarily have a quotient $G/K$
 ##  that is isomorphic to some $Q$ contained in `targets`.
 ##
@@ -119,10 +119,10 @@ end);
 ##  that has an index equal to information $2$.
 ##  In order to find the subgroup $L$ of $H$,
 ##  we use `LowIndexSubgroups` to calculate every subgroup of $H$
-##  up to some sufficiently large enough index.
+##  up to some sufficiently large index.
 ##
-##  Note however, that a group $K$ found by this function
-##  must not necessarily have a quotient $G/K$
+##  Note, however, that a group $K$ found by this function
+##  need not have a quotient $G/K$
 ##  that is isomorphic to some $Q$ contained in `targets`.
 ##  -------------------------------------------------------------------------
 ##

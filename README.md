@@ -12,7 +12,7 @@ The current implementation in GAP uses a table of groups that was computed by th
 
 ## Installation
 
-**1.** To get the newest version of this GAP 4 package download the archive file `LINS-x.x.tar.gz` from
+**1.** To get the newest version of this GAP 4 package, download the archive file `LINS-x.x.tar.gz` from
 >   <https://gap-packages.github.io/LINS/>
 
 **2.** Locate a `pkg/` directory where GAP searches for packages, see
@@ -23,14 +23,14 @@ in the GAP manual for more information.
 **3.** Unpack the archive file in such a `pkg/` directory
 which creates a subdirectory called `LINS/`.
 
-**4.** Now you can use the package within GAP by entering `LoadPackage("LINS");` on the GAP prompt.
+**4.** Now you can use the package within GAP by entering `LoadPackage("LINS");` at the GAP prompt.
 
 ## Documentation
 
 You can read the documentation online at
 >   <https://gap-packages.github.io/LINS/doc/chap0.html>
 
-If you want to access it from within GAP by entering `?LINS` on the GAP prompt,
+If you want to access it from within GAP by entering `?LINS` at the GAP prompt,
 you first have to build the manual by using `gap makedoc.g` from within the `LINS/` root directory.
 
 ## Bug reports
@@ -40,4 +40,4 @@ Please submit bug reports, feature requests and suggestions via our issue tracke
 
 ## License
 
-LINS is free software you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. For details, see the file LICENSE distributed as part of this package or see the FSF's own site.
+LINS is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. For details, see the file LICENSE distributed as part of this package or see the FSF's own site.

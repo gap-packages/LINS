@@ -128,7 +128,7 @@ end);
 ##
 ##  Adds the group `H` to the LINS graph `gr`.
 ##  Returns a tuple with the LINS node `rH` that contains `H`
-##  and a boolean indicating if the group is a new found subgroup in `gr`.
+##  and a boolean indicating if the group is a newly found subgroup in `gr`.
 #############################################################################
 
 InstallGlobalFunction(LINS_AddGroup, function(gr, H, Supers, test, opts)
@@ -205,7 +205,7 @@ InstallGlobalFunction(LINS_AddGroup, function(gr, H, Supers, test, opts)
         od;
     od;
 
-    # It could happen, that we inserted `H` between two groups `A` and `B`
+    # It could happen that we inserted `H` between two groups `A` and `B`
     # that did not contain an intermediate group before.
     # Thus we need to update the relations for the super/sub-groups of `H`.
     LINS_UpdateRelations(rH);

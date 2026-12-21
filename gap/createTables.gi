@@ -95,7 +95,7 @@ function(minIndex , maxIndex, UseLIS...)
         minExp := boundsExp[1];
         maxExp := boundsExp[2];
 
-        # Iterate trough possible exponents d.
+        # Iterate through possible exponents d.
         for d in [minExp .. maxExp] do
             Td := DirectProduct(ListWithIdenticalEntries(d, T));
             factors := List([1 .. d], i -> Image(Embedding(Td, i)));
@@ -158,7 +158,7 @@ end);
 #############################################################################
 ## Computation of LINS_TargetsCharSimple table.
 ## Return the requested part of the table.
-## Will compute the primes dividing the schur multiplier of all groups T^d
+## Will compute the primes dividing the Schur multiplier of all groups T^d
 ## such that minIndex < |T|^d <= maxIndex.
 ## Dependent on cohomolo package.
 #############################################################################

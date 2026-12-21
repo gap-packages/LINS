@@ -73,7 +73,7 @@ end);
 #############################################################################
 ##  Description:
 ##
-##  Tranform a group into a string representation
+##  Transform a group into a string representation
 #############################################################################
 BindGlobal("LINS_StringGroup",
 function(G)
@@ -97,7 +97,7 @@ end);
 #############################################################################
 ##  Description:
 ##
-##  Tranform a string representation into a group
+##  Transform a string representation into a group
 #############################################################################
 BindGlobal("LINS_GroupString",
 function(rep)
@@ -123,7 +123,7 @@ end);
 #############################################################################
 ##  Description:
 ##
-##  Tranform an entry of the targets list
+##  Transform an entry of the targets list
 #############################################################################
 BindGlobal("LINS_TransformTargets",
 function(entry)

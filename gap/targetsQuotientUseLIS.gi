@@ -31,7 +31,7 @@
 ##  This is a pregenerated list following the specifications
 ##  for the argument `targets` in the function `LINS_FindTQuotients`.
 ##
-##  The list was computed by the code in `addGroup.gi`.
+##  The list was computed by the code in `createTables.gi`.
 ##
 ##  Let $T$ be a non-abelian simple group.
 ##  Then the pregenerated list `LINS_TargetsQuotient_UseLIS` contains
