@@ -1,4 +1,8 @@
 
+# Without tomlib, GAP reports "Alternating recognition needed!" via
+# InfoPerformance; silence it so the output does not depend on the packages
+gap> oldInfoLevel := InfoLevel(InfoPerformance);;
+gap> SetInfoLevel(InfoPerformance, 0);
 gap> ReadPackage("LINS", "tst/gap/Tables/quotient.g");;
 gap> n := 10000;;
 gap> targets := targetsQuotient(LINS_TargetsQuotient_UseLIS, n);;
@@ -18,3 +22,4 @@ gap> targets3 := Concatenation(targetsList);;
 gap> Sort(targets3);;
 gap> targets = targets3;
 true
+gap> SetInfoLevel(InfoPerformance, oldInfoLevel);
