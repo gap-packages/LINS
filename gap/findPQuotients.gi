@@ -113,10 +113,7 @@ InstallGlobalFunction(LINS_MustCheckP, function(rH, n, p)
     od;
 
     # maximal integer $s$ such that $[G : H] * p ^ s <= n$
-    s := 1;
-    while p ^ (s + 1) <= n / index do
-        s := s + 1;
-    od;
+    s := LogInt(QuoInt(n, index), p);
 
     # Does $[G : H]$ divide $|GL(s, p)|$?
     # If yes, then compute `p`-quotients under $H$.
@@ -135,26 +132,13 @@ end);
 #############################################################################
 ##  Description:
 ##
-##  Compute the exponent sum `n`-size vector of `word` in GF(`p`)
+##  For an element `word` of an elementary abelian `p`-group with pcgs `pcgs`,
+##  return its coordinate vector over GF(`p`), i.e. the exponent sums mod `p`
+##  of any word representing it.
 #############################################################################
 
-BindGlobal("LINS_ExponentSum", function(n, p, word)
-    local
-    rep,    # [(letter, pos-int)]:  exponent representaton of word, i.e.
-            #                       a tuple $(a, b)$ represents the subword
-            #                       $a ^ b$ of `word`
-    i,      # pos-int:              loop variable
-    res;    # [int]:                exponent sum `n`-size vector of `word`
-
-    i := 1;
-    res := List([1 .. n], x -> 0);
-    rep := ExtRepOfObj(word);
-    while Length(rep) >= 2 * i do
-        res[rep[2 * i - 1]] := rep[2 * i];
-        i := i + 1;
-    od;
-
-    return List(res, x -> x * MultiplicativeNeutralElement(FiniteField(p)));
+BindGlobal("LINS_ExponentSum", function(pcgs, p, word)
+    return ExponentsOfPcElement(pcgs, word) * One(GF(p));
 end);
 
 
@@ -172,7 +156,7 @@ BindGlobal("LINS_PullBackH", function(GenM, p, Gens, O, Mu, Psi)
         [1 .. Length(Gens)],
         i -> PermList(List(
             [1 .. Length(O)],
-            j -> Position(O, O[j] + (LINS_ExponentSum(Length(GenM), p, Gens[i] ^ Mu)) ^ Psi))));
+            j -> Position(O, O[j] + (LINS_ExponentSum(GenM, p, Gens[i] ^ Mu)) ^ Psi))));
 end);
 
 
@@ -228,7 +212,7 @@ InstallGlobalFunction(LINS_FindPModules, function(gr, rH, p, opts)
     P,      # quotsys:      p-quotient of `IH` of class 1
     Mu,     # epimorphism:  from `IH` into `P`
     M,      # pc-group:     image under `Mu`
-    GenM,   # [elm]:        generators of `M`, basis of $GF(p) G$ module `M`
+    GenM,   # pcgs:         of `M`, basis of $GF(p) G$ module `M`
     gens,   # [matrix]:     matrices, action of generators of `G` on `M`
     x,      # elm:          loop var, generator of `G`
     y,      # elm:          loop var, elm of `H` with maps
@@ -275,7 +259,7 @@ InstallGlobalFunction(LINS_FindPModules, function(gr, rH, p, opts)
     P := PQuotient(IH, p, 1, LINS_MaxPGenerators);
     Mu := EpimorphismQuotientSystem(P);
     M := Image(Mu);
-    GenM := GeneratorsOfGroup(M);
+    GenM := Pcgs(M);
 
     # If `M` is trivial we skip this prime
     if IsEmpty(GenM) then
@@ -290,7 +274,7 @@ InstallGlobalFunction(LINS_FindPModules, function(gr, rH, p, opts)
         for y in GenM do
             y := PreImagesRepresentative(Iso, PreImagesRepresentative(Mu, y));
             word := Image(Mu, Image(Iso, x * y * x ^ (-1) ));
-            Add(gen, LINS_ExponentSum(Length(GenM), p, word));
+            Add(gen, LINS_ExponentSum(GenM, p, word));
         od;
         Add(gens, gen);
     od;
