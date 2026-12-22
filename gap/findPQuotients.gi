@@ -98,7 +98,7 @@ InstallGlobalFunction(LINS_MustCheckP, function(rH, n, p)
     od;
 
     # orders of characteristically simple groups,
-    # where `p` is a divisor of the order of the schur multiplier.
+    # where `p` is a divisor of the order of the Schur multiplier.
     ordersToCheck := List(Filtered(LINS_TargetsCharSimple, Q -> p in Q[2]), Q -> Q[1]);
 
     # Has the quotient $G/H$ a minimal normal subgroup isomorphic to $T ^ d$,
@@ -190,7 +190,7 @@ BindGlobal("LINS_MaxPGenerators", 1000);
 ##  Compute every normal subgroup $K$ of $G$,
 ##  such that $[G:K] <= n$ and the quotient $H/K$ is a `p`-group.
 ##
-##  We construct a module over the groupring $GF(p) G$ and compute maximal submodules of this module.
+##  We construct a module over the group ring $GF(p) G$ and compute maximal submodules of this module.
 ##  These submodules can be translated into subgroups of $H$,
 ##  which turn out to be exactly all elementary abelian `p`-quotients under $H$.
 ##  Then we call this function on the found subgroups again.
@@ -288,7 +288,7 @@ InstallGlobalFunction(LINS_FindPModules, function(gr, rH, p, opts)
     # with elementary abelian `p`-quotient
     for m in MM do
 
-        # Check wether the index will be greater than `n`
+        # Check whether the index will be greater than `n`
         m := Subspace(V, m);
         s := p ^ ( Dimension(V) - Dimension(m) );
         if s > n / Index(G, H) then
@@ -332,7 +332,7 @@ InstallGlobalFunction(LINS_FindPModules, function(gr, rH, p, opts)
                 gr!.TerminatedAt := rK;
                 return [true, nrFound];
             fi;
-            # If the index is sufficient small,
+            # If the index is sufficiently small,
             # compute `p`-quotients under the subgroup `K`
             if p <= n / Index(G, K) then
                 LINS_FindPModules(gr, rK, p, opts);

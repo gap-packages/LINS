@@ -38,11 +38,12 @@
 ##
 ##  Returns a tuple [doTerminate, nrSubgroups].
 ##  - doTerminate is true if the search in `gr` can be terminated.
-##  - nrSubgroups is the number of newly found normal subgroups.#############################################################################
+##  - nrSubgroups is the number of newly found normal subgroups.
+#############################################################################
 
 InstallGlobalFunction( LINS_FindIntersections, function(gr, rH, opts)
     local
-    rG,             # LINS node:    root node of LINS graph 'gr'.
+    rG,             # LINS node:    root node of LINS graph `gr`.
     G,              # group:        located in the root node `rG`.
     H,              # group:        located in the node `rH`.
     n,              # pos-int:      index bound of LINS graph `gr`.
@@ -101,7 +102,7 @@ InstallGlobalFunction( LINS_FindIntersections, function(gr, rH, opts)
                 continue;
             fi;
 
-            # Check if the intersection has been already computed
+            # Check if the intersection has already been computed
             xgroups := LinsNodeSubgroups(rK);
             subs := Filtered(allSubgroups, s -> s in xgroups);
             if opts.DoIntersection(gr, rH, rK, index) and not (index in List(subs, Index)) then

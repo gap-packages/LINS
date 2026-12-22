@@ -21,10 +21,10 @@
 #############################################################################
 ##  Description:
 ##
-##  The list was computed by the code in `addGroup.gi`.
+##  The list was computed by the code in `createTables.gi`.
 ##
 ##  Let $T$ be a non-abelian simple group.
-##  This is a pregenerated list contains information
+##  This pregenerated list contains information
 ##  on any group $Q = (T x T x ... x T)$
 ##  with group order $|Q|$ up to the maximum index bound `LINS_MaxIndex`.
 ##
@@ -32,7 +32,7 @@
 ##  then the information about Q consists of the following:
 ##
 ##  - 1 : the group order $|Q|$
-##  - 2 : the primes dividing the schur multiplier of $Q$
+##  - 2 : the primes dividing the Schur multiplier of $Q$
 ##  - 3 : name of the group $T ^ d$
 ##
 ##  The list `LINS_TargetsCharSimple` is sorted by information $1$.

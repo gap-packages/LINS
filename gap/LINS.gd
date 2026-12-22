@@ -187,7 +187,7 @@ DeclareAttribute( "LinsOptions", IsLinsGraph, "mutable" );
 ##   and then calls some variant of the low-level function <Ref Func="LowIndexNormalSubgroupsSearch"/>. <P/>
 ##
 ##   Note that a similar operation <Ref BookName="polycyclic" Attr="LowIndexNormalSubgroups"/> exists in the package <Package>polycyclic</Package>.
-##   Due to technical incompabilities, those operations could not be unified. <P/>
+##   Due to technical incompatibilities, those operations could not be unified. <P/>
 ## </Description>
 ## </ManSection>
 ## <#/GAPDoc>
@@ -255,7 +255,7 @@ DeclareGlobalFunction( "LowIndexNormalSubgroupsSearchForAll" );
 ##   with index <A>n</A> will be computed. <P/>
 ##
 ##   Furthermore, if <A>l</A> is a positive integer and the <C>ComputedNormalSubgroups</C> of the graph
-##   has less than <A>l</A> nodes, then all normal subgroups of <A>G</A>
+##   has fewer than <A>l</A> nodes, then all normal subgroups of <A>G</A>
 ##   with index <A>n</A> were computed. <P/>
 ##
 ##   It is possible to call the function with a group <A>G</A> that is not an fp-group.

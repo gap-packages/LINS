@@ -89,7 +89,7 @@ how to use the advanced search methods provided by &LINS;.
 For this we revise the examples from the introduction as well as include new ones. <P/>
 
 <Subsection>
-<Heading>Revised Example : all normal subgroups up to index <M>n</M></Heading>
+<Heading>Revised Example: all normal subgroups up to index <M>n</M></Heading>
 
 We compute all normal subgroups in <M>D_{50}</M>,
 the dihedral group of size <M>50</M>.
@@ -130,7 +130,7 @@ gap> IsoTypes := List(L, node -> StructureDescription(Grp(node)));
 </Subsection>
 
 <Subsection>
-<Heading>Revised Example : all normal subgroups of index <M>n</M></Heading>
+<Heading>Revised Example: all normal subgroups of index <M>n</M></Heading>
 
 We compute all normal subgroups of index <M>5^2 = 25</M> in <M>C_5^4</M>,
 the direct product of <M>4</M> copies of the cyclic group of order <M>5</M>:
@@ -173,7 +173,7 @@ gap> IsoTypes := Collected(List(L, node -> StructureDescription(Grp(node))));
 </Subsection>
 
 <Subsection>
-<Heading>Example : a normal subgroup of index <M>n</M></Heading>
+<Heading>Example: a normal subgroup of index <M>n</M></Heading>
 
 We compute a normal subgroup of index <M>3 \cdot 5 = 15</M> in
 <M>C_3 \times C_3 \times C_4 \times C_5</M>,
