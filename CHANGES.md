@@ -1,5 +1,12 @@
 This file describes changes in the LINS package.
 
+## 0.9.1 (2026-12-23)
+
+- Fix error in `LowIndexNormalSubs` and the search functions for groups with
+  normal subgroups of p-rank above 1000 (#66)
+- The GAP Team is now the maintainer
+- Janitorial changes
+
 ## 0.9 (2024-03-15)
 
 - Janitorial changes
