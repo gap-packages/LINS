@@ -24,8 +24,8 @@ SetPackageInfo( rec(
 
 PackageName := "LINS",
 Subtitle := "provides an algorithm for computing the normal subgroups of a finitely presented group up to some given index bound.",
-Version := "0.9",
-Date := "15/03/2024", # dd/mm/yyyy format
+Version := "0.9.1",
+Date := "23/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
